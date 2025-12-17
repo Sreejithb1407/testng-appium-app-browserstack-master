@@ -1,0 +1,19 @@
+
+userName: sreejithb_nquYZW
+accessKey: QafxsoZK3nXtcsRrFKNs
+projectName: BrowserStack Sample
+buildName: browserstack build
+buildIdentifier: '#${BUILD_NUMBER}' 
+framework: testng
+source: java:appium-eclipse:v1.0.10
+app: bs://8e5d6b064234befa9115c3e13415cc0cd4f5f632
+platforms:
+  - deviceName: Samsung Galaxy S22 Ultra
+    osVersion: 12.0
+    platformName: android
+parallelsPerPlatform: 1
+#browserstackLocal: true
+debug: false 
+networkLogs: false 
+consoleLogs: errors
+testObservability: true
