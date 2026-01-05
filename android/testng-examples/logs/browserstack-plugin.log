@@ -146,3 +146,4 @@
 22:01:57.511 [Worker-117: Launching TC001_Login_into_Application] INFO  c.b.BrowserStackPluginActivator - Existing javaagentArgline (BROWSERSTACK_JAVAAGENT_ARGLINE) in plugin prefs is 
 22:01:57.511 [Worker-117: Launching TC001_Login_into_Application] INFO  c.b.BrowserStackPluginActivator - Prefs Keys []
 22:01:57.512 [Worker-117: Launching TC001_Login_into_Application] INFO  c.b.BrowserStackPluginActivator - The environment variables for the launch configuration are {BROWSERSTACK_EXEC_SOURCE=eclipse/1.0.10}
+23:25:59.559 [Framework stop - Equinox Container: 6900078b-90dc-4340-968f-c6535bef462c] INFO  c.b.BrowserStackPluginActivator - Stopping BrowserStack Plugin...

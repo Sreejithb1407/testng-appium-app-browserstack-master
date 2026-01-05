@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite name="First">
-    <test name="FirstTest">
+<suite name="NWB">
+    <test name="NWB_LOGIN">
         <classes>
-            <class name="com.browserstack.FirstTest"/>
+            <class name="com.browserstack.testcases.TC001_Login_into_Application"/>
         </classes>
     </test>
-</suite>
+    </suite>

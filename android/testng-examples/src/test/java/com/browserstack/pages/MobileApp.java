@@ -11,6 +11,7 @@ import com.browserstack.utils.PropertyUtils;
 import com.browserstack.utils.TestUtils;
 
 import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.android.AndroidDriver;
 
 public class MobileApp extends BasePage {
 
@@ -31,6 +32,58 @@ public class MobileApp extends BasePage {
         }
     }
 
+ // ---------------- SYSTEM NOTIFICATION WAIT (OUTSIDE APP) ----------------
+    public void waitForSystemNotification(String titleText, String bodyPartialText, int maxWaitMinutes) {
+
+        AndroidDriver androidDriver = (AndroidDriver) driver;
+
+        long endTime = System.currentTimeMillis()
+                + Duration.ofMinutes(maxWaitMinutes).toMillis();
+
+        By titleLocator = By.xpath(
+                "//android.widget.TextView[contains(@text,'" + titleText + "')]"
+        );
+
+        By bodyLocator = By.xpath(
+                "//android.widget.TextView[contains(@text,'" + bodyPartialText + "')]"
+        );
+
+        while (System.currentTimeMillis() < endTime) {
+            try {
+                // Open Android notification shade
+                androidDriver.openNotifications();
+
+                boolean titleFound = androidDriver.findElements(titleLocator).size() > 0;
+                boolean bodyFound  = androidDriver.findElements(bodyLocator).size() > 0;
+
+                if (titleFound && bodyFound) {
+                    // Optional: click notification
+                    androidDriver.findElement(titleLocator).click();
+                    return;
+                }
+
+            } catch (Exception ignored) {
+                // Common on BrowserStack / real devices
+            }
+
+            try {
+                // Keep session alive (important for BrowserStack)
+                androidDriver.getPageSource();
+                Thread.sleep(5000); // poll every 5 seconds
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new RuntimeException("Notification wait interrupted", e);
+            }
+        }
+
+        throw new RuntimeException(
+                "System notification not received within "
+                        + maxWaitMinutes + " minutes. "
+                        + "Expected title: [" + titleText + "] "
+                        + "and body containing: [" + bodyPartialText + "]"
+        );
+    }
+
     // ---------------- Full NWB Login Flow ----------------
     public void login() {
         try {
@@ -42,13 +95,12 @@ public class MobileApp extends BasePage {
             click(PropertyUtils.getLocator("cert_pin_check_button"));
             click(PropertyUtils.getLocator("false_option"));
 
-         // Terminate and reactivate app
-            ((io.appium.java_client.android.AndroidDriver) driver)
+            // Terminate and reactivate app
+            ((AndroidDriver) driver)
                     .terminateApp("com.rbs.mobile.android.natwest.dev");
             Thread.sleep(2000);
-            ((io.appium.java_client.android.AndroidDriver) driver)
+            ((AndroidDriver) driver)
                     .activateApp("com.rbs.mobile.android.natwest.dev");
-
 
             // ---------------- Customer Enrollment ----------------
             click(PropertyUtils.getLocator("existing_customer"));
@@ -84,12 +136,14 @@ public class MobileApp extends BasePage {
             // ---------------- Final Steps ----------------
             click(PropertyUtils.getLocator("save_button"));
 
-            WebElement notNowButton = waitForElement(PropertyUtils.getLocator("not_now_button"), 5);
+            WebElement notNowButton =
+                    waitForElement(PropertyUtils.getLocator("not_now_button"), 15);
             if (notNowButton.isDisplayed()) {
                 notNowButton.click();
             }
 
-            waitForElement(PropertyUtils.getLocator("accounts_text"), 20).isDisplayed();
+            waitForElement(PropertyUtils.getLocator("accounts_text"), 20)
+                    .isDisplayed();
 
         } catch (Exception e) {
             throw new RuntimeException("Login flow failed", e);

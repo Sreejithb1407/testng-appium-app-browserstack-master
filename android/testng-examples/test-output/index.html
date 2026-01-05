@@ -50,7 +50,7 @@
               <ul>
                 <li>
                   <a href="#" panel-name="test-xml-Default_suite" class="navigator-link ">
-                    <span>C:\Users\sreej\AppData\Local\Temp\testng-eclipse-1868975471\testng-customsuite.xml</span>
+                    <span>C:\Users\sreej\AppData\Local\Temp\testng-eclipse--211502943\testng-customsuite.xml</span>
                   </a> <!-- navigator-link  -->
                 </li>
                 <li>
@@ -130,7 +130,7 @@
                   </a> <!-- test -->
                   <span class="method-name">test</span>
                   <div class="stack-trace">java.lang.RuntimeException: Login flow failed
-	at com.browserstack.pages.MobileApp.login(MobileApp.java:95)
+	at com.browserstack.pages.MobileApp.login(MobileApp.java:144)
 	at com.browserstack.testcases.TC001_Login_into_Application.test(TC001_Login_into_Application.java:11)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
@@ -152,40 +152,10 @@
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1575)
-Caused by: java.lang.RuntimeException: Element not found: By.xpath: //*[@text=&apos;Not now&apos;]
-	at com.browserstack.pages.MobileApp.waitForElement(MobileApp.java:30)
-	at com.browserstack.pages.MobileApp.login(MobileApp.java:87)
+Caused by: java.lang.RuntimeException: System notification not received within 10 minutes
+	at com.browserstack.pages.MobileApp.waitForSystemNotification(MobileApp.java:70)
+	at com.browserstack.pages.MobileApp.login(MobileApp.java:117)
 	... 21 more
-Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for presence of element located by: By.xpath: //*[@text=&apos;Not now&apos;] (tried for 5 second(s) with 500 milliseconds interval)
-	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
-	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:230)
-	at com.browserstack.pages.MobileApp.waitForElement(MobileApp.java:28)
-	... 22 more
-Caused by: org.openqa.selenium.NoSuchElementException: An element could not be located on the page using the given search parameters.
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: &apos;4.13.0&apos;, revision: &apos;ba948ece5b*&apos;
-System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;23.0.1&apos;
-Driver info: io.appium.java_client.android.AndroidDriver
-Command: [1ba9caddb113092e8290f1491f1b5e4a7a5e307c, findElement {using=xpath, value=//*[@text=&apos;Not now&apos;]}]
-Capabilities {appium:appActivity: co.uk.rbsg.mobile.android.f..., appium:appPackage: com.rbs.mobile.android.natw..., appium:automationName: uiautomator2, appium:bundleID: com.rbs.mobile.android.natw..., appium:bundleId: com.rbs.mobile.android.natw..., appium:chromedriverPorts: [[18133, 18143]], appium:databaseEnabled: false, appium:desired: {appActivity: co.uk.rbsg.mobile.android.f..., appPackage: com.rbs.mobile.android.natw..., automationName: uiautomator2, bstack:options: {buildIdentifier: #13, hostName: LAPTOP-I0C40EU4}, bundleID: com.rbs.mobile.android.natw..., bundleId: com.rbs.mobile.android.natw..., chromedriverPorts: [[18133, 18143]], deviceName: samsung galaxy s22 ultra, disableSuppressAccessibilityService: true, goog:chromeOptions: {}, nativeWebScreenshot: true, newCommandTimeout: 0, platformName: Android, skipServerInstallation: true, systemPort: 8203, udid: R5CT31AHHKH}, appium:deviceApiLevel: 31, appium:deviceManufacturer: samsung, appium:deviceModel: SM-S908E, appium:deviceName: R5CT31AHHKH, appium:deviceScreenDensity: 450, appium:deviceScreenSize: 1080x2316, appium:deviceUDID: R5CT31AHHKH, appium:disableSuppressAccessibilityService: true, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:nativeWebScreenshot: true, appium:networkConnectionEnabled: true, appium:newCommandTimeout: 0, appium:optimalHubUrl: hub-aps.browserstack.com, appium:pixelRatio: 2.8125, appium:platformVersion: 12, appium:skipServerInstallation: true, appium:statBarHeight: 75, appium:systemPort: 8203, appium:takesScreenshot: true, appium:udid: R5CT31AHHKH, appium:viewportRect: {height: 2031, left: 0, top: 75, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, bstack:options: {buildIdentifier: #13, hostName: LAPTOP-I0C40EU4}, goog:chromeOptions: {}, platformName: ANDROID}
-Session ID: 1ba9caddb113092e8290f1491f1b5e4a7a5e307c
-	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
-	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:501)
-	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:485)
-	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
-	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
-	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
-	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:250)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:602)
-	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
-	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:359)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:353)
-	at org.openqa.selenium.support.ui.ExpectedConditions$6.apply(ExpectedConditions.java:171)
-	at org.openqa.selenium.support.ui.ExpectedConditions$6.apply(ExpectedConditions.java:168)
-	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:205)
-	... 23 more
 
 </div> <!-- stack-trace -->
                 </div> <!-- method-content -->
@@ -195,7 +165,7 @@ Session ID: 1ba9caddb113092e8290f1491f1b5e4a7a5e307c
         </div> <!-- panel Default_suite -->
         <div panel-name="test-xml-Default_suite" class="panel">
           <div class="main-panel-header rounded-window-top">
-            <span class="header-content">C:\Users\sreej\AppData\Local\Temp\testng-eclipse-1868975471\testng-customsuite.xml</span>
+            <span class="header-content">C:\Users\sreej\AppData\Local\Temp\testng-eclipse--211502943\testng-customsuite.xml</span>
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <pre>
@@ -205,7 +175,11 @@ Session ID: 1ba9caddb113092e8290f1491f1b5e4a7a5e307c
   &lt;test thread-count=&quot;1&quot; name=&quot;Default test-0&quot; verbose=&quot;2&quot;&gt;
     &lt;parameter name=&quot;platform&quot; value=&quot;0&quot;/&gt;
     &lt;classes&gt;
-      &lt;class name=&quot;com.browserstack.testcases.TC001_Login_into_Application&quot;/&gt;
+      &lt;class name=&quot;com.browserstack.testcases.TC001_Login_into_Application&quot;&gt;
+        &lt;methods&gt;
+          &lt;include name=&quot;test&quot;/&gt;
+        &lt;/methods&gt;
+      &lt;/class&gt; &lt;!-- com.browserstack.testcases.TC001_Login_into_Application --&gt;
     &lt;/classes&gt;
   &lt;/test&gt; &lt;!-- Default test-0 --&gt;
 &lt;/suite&gt; &lt;!-- Default suite --&gt;
@@ -249,12 +223,12 @@ data.addRows(1);
 data.setCell(0, 0, 0)
 data.setCell(0, 1, 'test')
 data.setCell(0, 2, 'com.browserstack.testcases.TC001_Login_into_Application')
-data.setCell(0, 3, 71682);
+data.setCell(0, 3, 1242458);
 window.suiteTableData['Default_suite']= { tableData: data, tableDiv: 'times-div-Default_suite'}
 return data;
 }
               </script>
-              <span class="suite-total-time">Total running time: 1 minutes</span>
+              <span class="suite-total-time">Total running time: 21 minutes</span>
               <div id="times-div-Default_suite">
               </div> <!-- times-div-Default_suite -->
             </div> <!-- times-div -->
@@ -289,11 +263,13 @@ return data;
                 <img src="failed.png">
                 </img>
                 <span class="method-name">test</span>
-                <span class="method-start">26456 ms</span>
+                <span class="method-start">26264 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
+                <img src="failed.png">
+                </img>
                 <span class="method-name">tearDown([TestResult name=test status=FAILURE method=TC001_Login_into_Application.test()[pri:0, instance:com....)</span>
-                <span class="method-start">99720 ms</span>
+                <span class="method-start">1268745 ms</span>
               </div> <!-- configuration-method after -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->
